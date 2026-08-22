@@ -211,8 +211,13 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen flex flex-col">
-      {/* Scrollable message area */}
-      <div className="flex-1 overflow-y-auto px-4 pt-8 pb-6">
+      {/* Scrollable message area — leaves room for the anchored input box */}
+      <div
+        className={cn(
+          'flex-1 overflow-y-auto px-4 pt-8',
+          stage === 'chat' ? 'pb-[38vh]' : 'pb-6',
+        )}
+      >
         <div className="w-full max-w-xl mx-auto space-y-5">
           <PageHeader />
 
@@ -273,11 +278,11 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Sticky input — only in chat stage */}
+      {/* Anchored input — fixed in the center of the bottom third of the screen */}
       {stage === 'chat' && (
-        <div className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t border-border px-4 pb-6 pt-3">
-          <div className="w-full max-w-xl mx-auto">
-            <div className="bg-surface rounded-2xl border border-border shadow-sm flex items-end gap-2 px-4 py-2">
+        <div className="fixed inset-x-0 bottom-0 h-1/3 flex items-center justify-center px-4 pointer-events-none">
+          <div className="w-full max-w-lg pointer-events-auto">
+            <div className="bg-surface rounded-2xl border border-border shadow-lg overflow-hidden">
               <textarea
                 ref={chatTextareaRef}
                 value={input}
@@ -290,15 +295,20 @@ export default function HomePage() {
                 }}
                 placeholder="Reply…"
                 disabled={isThinking}
-                className="flex-1 resize-none bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none py-2 leading-relaxed max-h-40 disabled:opacity-50"
-                rows={1}
+                className="w-full resize-none bg-transparent px-5 pt-5 pb-3 text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none min-h-[130px] leading-relaxed disabled:opacity-50"
+                rows={4}
                 autoFocus
               />
-              <SendButton
-                onClick={handleSend}
-                disabled={!input.trim() || isThinking}
-                loading={isThinking}
-              />
+              <div className="flex items-center justify-between px-4 pb-4 pt-1">
+                <span className="text-xs text-muted-foreground">
+                  Shift + Enter for a new line
+                </span>
+                <SendButton
+                  onClick={handleSend}
+                  disabled={!input.trim() || isThinking}
+                  loading={isThinking}
+                />
+              </div>
             </div>
           </div>
         </div>

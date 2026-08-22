@@ -12,6 +12,7 @@ export type ProblemDomain =
   | 'HR'
   | 'technology'
   | 'strategy'
+  | 'wellbeing'
 
 export type UrgencyLevel = 'critical' | 'high' | 'medium' | 'low'
 
@@ -41,6 +42,7 @@ const DOMAIN_OPTIONS: ProblemDomain[] = [
   'HR',
   'technology',
   'strategy',
+  'wellbeing',
 ]
 
 const URGENCY_OPTIONS: UrgencyLevel[] = ['critical', 'high', 'medium', 'low']
@@ -79,6 +81,10 @@ const DOMAIN_META: Record<ProblemDomain, { label: string; description: string }>
   HR: { label: 'HR', description: 'Hiring, staffing, team' },
   technology: { label: 'Technology', description: 'Systems, tools, software' },
   strategy: { label: 'Strategy', description: 'Direction, growth, competition' },
+  wellbeing: {
+    label: 'Mental Health & Wellbeing',
+    description: 'Stress, burnout, work-life balance',
+  },
 }
 
 type FeedbackState = 'pending' | 'correct' | 'wrong'

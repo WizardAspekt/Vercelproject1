@@ -18,6 +18,7 @@ const DOMAIN_LABELS: Record<string, string> = {
   HR: 'HR',
   technology: 'Technology',
   strategy: 'Strategy',
+  wellbeing: 'Mental Health & Wellbeing',
 }
 
 const URGENCY_LABELS: Record<string, string> = {
